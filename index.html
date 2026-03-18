@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Workshop Master v4.7 | Turbo Stage 3 Added</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Kanit', sans-serif; background-color: #0f172a; color: #e2e8f0; }
+        .active-tab { color: #fbbf24; border-bottom: 3px solid #fbbf24; background: rgba(251, 191, 36, 0.05); }
+        .item-card { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); border: 1px solid #334155; height: 100%; display: flex; flex-direction: column; }
+        .item-card:hover { border-color: #475569; transform: translateY(-4px); box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3); }
+        .page-content { animation: fadeIn 0.4s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .mat-list::-webkit-scrollbar { width: 4px; }
+        .mat-list::-webkit-scrollbar-thumb { background: #334155; border-radius: 10px; }
+    </style>
+</head>
+<body>
+
+    <nav class="bg-[#1e293b] border-b border-slate-700 sticky top-0 z-50 shadow-xl">
+        <div class="container mx-auto px-4 flex flex-wrap justify-between items-center py-4 gap-4">
+            <div class="flex items-center gap-2 cursor-pointer" onclick="showPage('all')">
+                <div class="w-8 h-8 bg-yellow-500 rounded flex items-center justify-center text-black font-black text-xs">MOD</div>
+                <span class="text-xl font-bold tracking-tighter uppercase italic">Workshop <span class="text-yellow-500 text-2xl">Craft</span></span>
+            </div>
+            <div class="flex gap-1 overflow-x-auto pb-2 sm:pb-0">
+                <button onclick="showPage('all')" id="btn-all" class="nav-btn active-tab px-4 py-2 font-semibold transition text-xs uppercase">Dashboard</button>
+                <button onclick="showPage('tier1')" id="btn-tier1" class="nav-btn px-4 py-2 font-semibold hover:text-green-400 transition text-xs uppercase">Tier 1</button>
+                <button onclick="showPage('tier2')" id="btn-tier2" class="nav-btn px-4 py-2 font-semibold hover:text-orange-400 transition text-xs uppercase">Tier 2</button>
+                <button onclick="showPage('tier3')" id="btn-tier3" class="nav-btn px-4 py-2 font-semibold hover:text-purple-400 transition text-xs uppercase">Tier 3</button>
+                <button onclick="showPage('summary')" id="btn-summary" class="nav-btn px-4 py-2 font-bold text-yellow-500 hover:bg-yellow-500/10 transition text-xs uppercase border border-yellow-500/20 rounded-lg">📋 สรุปยอดวัสดุ</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container mx-auto px-4 py-10">
+        <div id="page-all" class="page-content">
+            <h2 class="text-4xl font-black mb-10 text-white uppercase italic tracking-tighter">Workshop <span class="text-yellow-500">Selection</span></h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div onclick="showPage('tier1')" class="group bg-slate-800/40 p-10 rounded-3xl border border-green-500/20 cursor-pointer hover:border-green-400 transition-all shadow-2xl relative overflow-hidden">
+                    <div class="relative z-10"><span class="text-green-500 font-black italic text-sm">STREET GRADE</span><h3 class="text-3xl font-black text-white italic uppercase tracking-tighter">Tier 1</h3></div>
+                    <div class="absolute -right-4 -bottom-4 text-8xl opacity-5">🛠️</div>
+                </div>
+                <div onclick="showPage('tier2')" class="group bg-slate-800/40 p-10 rounded-3xl border border-orange-500/20 cursor-pointer hover:border-orange-400 transition-all shadow-2xl relative overflow-hidden">
+                    <div class="relative z-10"><span class="text-orange-500 font-black italic text-sm">SPORT GRADE</span><h3 class="text-3xl font-black text-white italic uppercase tracking-tighter">Tier 2</h3></div>
+                    <div class="absolute -right-4 -bottom-4 text-8xl opacity-5">🏎️</div>
+                </div>
+                <div onclick="showPage('tier3')" class="group bg-slate-800/40 p-10 rounded-3xl border border-purple-500/20 cursor-pointer hover:border-purple-400 transition-all shadow-2xl relative overflow-hidden">
+                    <div class="relative z-10"><span class="text-purple-500 font-black italic text-sm">RACE GRADE</span><h3 class="text-3xl font-black text-white italic uppercase tracking-tighter">Tier 3</h3></div>
+                    <div class="absolute -right-4 -bottom-4 text-8xl opacity-5">🏁</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="page-tier1" class="page-content hidden">
+            <h2 class="text-3xl font-black text-green-400 mb-8 border-b border-slate-700 pb-4 italic uppercase">Tier 1 Street Mods</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8" id="tier1-items"></div>
+        </div>
+
+        <div id="page-tier2" class="page-content hidden">
+            <h2 class="text-3xl font-black text-orange-500 mb-8 border-b border-slate-700 pb-4 italic uppercase">Tier 2 Sport Mods</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8" id="tier2-items"></div>
+        </div>
+
+        <div id="page-tier3" class="page-content hidden">
+            <h2 class="text-3xl font-black text-purple-500 mb-8 border-b border-slate-700 pb-4 italic uppercase">Tier 3 Race Mods</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8" id="tier3-items"></div>
+        </div>
+
+        <div id="page-summary" class="page-content hidden">
+            <div class="bg-slate-800/80 rounded-3xl p-8 border border-yellow-500/30 shadow-2xl max-w-4xl mx-auto">
+                <div class="flex items-center justify-between mb-8">
+                    <h2 class="text-3xl font-black text-yellow-500 italic uppercase">Material Summary</h2>
+                    <button onclick="clearAllSelections()" class="text-xs text-red-400 hover:text-red-300 underline uppercase font-bold">Clear All</button>
+                </div>
+                <div id="summary-list" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <p class="text-slate-500 italic col-span-2 text-center py-10">ติ๊กถูกหน้าวัสดุที่ต้องการสรุปยอดที่นี่</p>
+                </div>
+                <div class="mt-10 pt-6 border-t border-slate-700 flex flex-col gap-2">
+                    <div class="flex justify-between items-center">
+                        <span class="text-lg font-bold text-white uppercase italic tracking-tighter">Total Money:</span>
+                        <span id="summary-money" class="text-2xl font-black text-emerald-400 font-mono">0</span>
+                    </div>
+                    <div id="summary-blackmoney-row" class="flex justify-between items-center border-t border-slate-700/50 pt-2 hidden">
+                        <span class="text-lg font-bold text-red-400 uppercase italic tracking-tighter font-mono">Total Black Money:</span>
+                        <span id="summary-blackmoney" class="text-2xl font-black text-red-500 font-mono">0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const config = {
+            tier1: {
+                susp: { name: "Street Suspension", steel: 10, rubber: 15, oil: 10, "old suspension": 1, diamond: 1, money: 500 },
+                tire: { name: "Street Tire", rubber: 20, "bronze wire": 10, money: 500 },
+                engine: { name: "Engine Stage 1", steel: 5, rubber: 10, "new oil": 10, titanium: 5, diamond: 1, "old cylind": 1, aluminium: 5, iron: 10, money: 500 },
+                break: { name: "Break 1", "break oil": 10, diamond: 1, rubber: 10, "old frein": 1, "old brakepad": 2, steel: 5, money: 500 },
+                trans: { name: "Transmission 1", "old transmition": 1, steel: 5, diamond: 1, rubber: 5, titanium: 5, iron: 10, bronze: 5, money: 500 },
+                turbo: { name: "Turbo 1", steel: 5, diamond: 1, "old turbo": 1, iron: 10, titanium: 5, money: 500 }
+            },
+            tier2: {
+                stire: { name: "Sport Tire", diamond: 1, "iron wire": 10, "street tire": 1, rubber: 5, money: 1000 },
+                engine2: { name: "Engine Stage 2", "engine stage 1": 1, rubber: 5, "new oil": 5, money: 1000, iron: 5, "blue diamond": 1, titanium: 5, aluminium: 5, steel: 10 },
+                turbo2: { name: "Turbo Stage 2", steel: 10, iron: 5, "turbo stage 1": 1, titanium: 5, money: 1000, "blue diamond": 1 },
+                sbrake: { name: "Sport Brake", steel: 10, "blue diamond": 1, money: 1000, "break oil": 5, rubber: 5, "street brake": 1 },
+                ssusp: { name: "Sport Suspension", steel: 10, oil: 5, "blue diamond": 1, money: 1000, rubber: 10, "street suspension": 1 },
+                trans2: { name: "Transmission 2", money: 1000, steel: 10, bronze: 5, iron: 5, "transmission 1": 1, titanium: 5, rubber: 5, "blue diamond": 1 }
+            },
+            tier3: {
+                // ADDED TURBO STAGE 3
+                turbo3: {
+                    name: "Turbo Stage 3",
+                    steel: 10,
+                    "black money": 2500,
+                    iron: 10,
+                    "turbo stage 2": 1,
+                    titanium: 10,
+                    money: 1500,
+                    "blue diamond": 2
+                },
+                rtire: { name: "Racing Tire", "sport tire": 1, "iron wire": 10, "black money": 2500, money: 1500, rubber: 10, "blue diamond": 2 },
+                trans3: { name: "Transmission Stage 3", "blue diamond": 2, "transmission stage 2": 1, rubber: 10, steel: 10, bronze: 10, iron: 10, titanium: 10, money: 1500, "black money": 2500 },
+                rsusp: { name: "Racing Suspension", steel: 10, oil: 10, "blue diamond": 2, "black money": 2500, money: 1500, rubber: 15, "sport suspension": 1 },
+                rbrake: { name: "Racing Brake", steel: 10, "black money": 2500, "blue diamond": 2, money: 1500, "break oil": 10, rubber: 10, "sport brake": 1 },
+                engine3: { name: "Engine Stage 3", "blue diamond": 2, rubber: 10, "black money": 2500, steel: 10, money: 1500, iron: 10, "engine stage 2": 1, titanium: 10, "new oil": 10 }
+            }
+        };
+
+        let selected = {}; 
+        let quantities = {}; 
+
+        function showPage(pageId) {
+            document.querySelectorAll('.page-content').forEach(p => p.classList.add('hidden'));
+            document.getElementById('page-' + pageId).classList.remove('hidden');
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active-tab'));
+            if(document.getElementById('btn-'+pageId)) document.getElementById('btn-'+pageId).classList.add('active-tab');
+            if(pageId === 'summary') renderSummary();
+            window.scrollTo(0,0);
+        }
+
+        function createCards() {
+            for (const tier in config) {
+                const container = document.getElementById(`${tier}-items`);
+                if (!container) continue;
+                container.innerHTML = '';
+
+                for (const itemId in config[tier]) {
+                    quantities[itemId] = 1;
+                    const item = config[tier][itemId];
+                    const themeColor = tier === 'tier1' ? 'green' : (tier === 'tier2' ? 'orange' : 'purple');
+                    let matsHtml = '';
+                    for (const mat in item) {
+                        if (mat === 'name') continue;
+                        const safeMatId = mat.replace(/\s+/g, '_').replace(/[()]/g, '');
+                        matsHtml += `
+                            <label class="mat-item flex justify-between p-2.5 bg-slate-900/50 rounded-lg border border-slate-800 cursor-pointer mb-1 hover:bg-slate-800/80 group">
+                                <div class="flex items-center gap-3">
+                                    <input type="checkbox" onchange="toggleMat('${itemId}', '${mat}')" class="w-4 h-4 accent-${themeColor}-500">
+                                    <span class="text-[10px] font-bold uppercase tracking-tighter">${mat}</span>
+                                </div>
+                                <span class="text-${themeColor}-400 font-bold font-mono text-xs"><span id="${itemId}-${safeMatId}">${item[mat]}</span></span>
+                            </label>
+                        `;
+                    }
+                    container.innerHTML += `
+                        <div class="item-card bg-[#1e293b] rounded-2xl p-6 border-t-4 border-${themeColor}-500 shadow-lg" id="card-${itemId}">
+                            <h3 class="text-xl font-black text-white italic mb-4 uppercase">${item.name}</h3>
+                            <div class="bg-black/40 p-3 rounded-xl mb-6 flex items-center justify-between border border-slate-700/30">
+                                <span class="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Qty</span>
+                                <div class="flex items-center gap-4">
+                                    <button onclick="updateQty('${itemId}', -1, '${tier}')" class="w-8 h-8 bg-slate-700 hover:bg-slate-600 rounded-lg font-bold text-white transition">-</button>
+                                    <span id="qty-${itemId}" class="text-xl font-mono font-bold text-yellow-500 w-6 text-center">1</span>
+                                    <button onclick="updateQty('${itemId}', 1, '${tier}')" class="w-8 h-8 bg-slate-700 hover:bg-slate-600 rounded-lg font-bold text-white transition">+</button>
+                                </div>
+                            </div>
+                            <div class="space-y-1 mat-list overflow-y-auto max-h-[350px] pr-1">${matsHtml}</div>
+                        </div>
+                    `;
+                }
+            }
+        }
+
+        function updateQty(id, delta, tier) {
+            quantities[id] = Math.max(1, quantities[id] + delta);
+            document.getElementById(`qty-${id}`).innerText = quantities[id];
+            const itemData = config[tier][id];
+            for (const mat in itemData) {
+                if (mat === 'name') continue;
+                const safeMatId = mat.replace(/\s+/g, '_').replace(/[()]/g, '');
+                const el = document.getElementById(`${id}-${safeMatId}`);
+                if (el) el.innerText = (itemData[mat] * quantities[id]).toLocaleString();
+            }
+            if(!document.getElementById('page-summary').classList.contains('hidden')) renderSummary();
+        }
+
+        function toggleMat(itemId, matName) {
+            if (!selected[itemId]) selected[itemId] = new Set();
+            selected[itemId].has(matName) ? selected[itemId].delete(matName) : selected[itemId].add(matName);
+            const card = document.getElementById(`card-${itemId}`);
+            const checks = card.querySelectorAll('input[type="checkbox"]:checked');
+            const total = card.querySelectorAll('input[type="checkbox"]').length;
+            card.classList.toggle('ring-2', checks.length === total);
+            card.classList.toggle('ring-yellow-500', checks.length === total);
+        }
+
+        function renderSummary() {
+            const list = document.getElementById('summary-list');
+            const moneyEl = document.getElementById('summary-money');
+            const blackMoneyEl = document.getElementById('summary-blackmoney');
+            const blackMoneyRow = document.getElementById('summary-blackmoney-row');
+            
+            let totals = {};
+            let totalMoney = 0;
+            let totalBlackMoney = 0;
+
+            for (const itemId in selected) {
+                let tier = config.tier1[itemId] ? 'tier1' : (config.tier2[itemId] ? 'tier2' : 'tier3');
+                selected[itemId].forEach(mat => {
+                    const amount = config[tier][itemId][mat] * quantities[itemId];
+                    if (mat === 'money') totalMoney += amount;
+                    else if (mat === 'black money') totalBlackMoney += amount;
+                    else totals[mat] = (totals[mat] || 0) + amount;
+                });
+            }
+
+            let html = '';
+            for (const mat in totals) {
+                html += `
+                    <div class="flex justify-between p-4 bg-slate-900/60 rounded-xl border border-slate-700/50 hover:border-yellow-500/30 transition-colors">
+                        <span class="text-slate-400 font-bold uppercase text-[10px] tracking-widest">${mat}</span>
+                        <span class="text-yellow-500 font-black font-mono text-lg">${totals[mat].toLocaleString()}</span>
+                    </div>
+                `;
+            }
+
+            list.innerHTML = html || '<p class="text-slate-500 italic col-span-2 text-center py-10">ติ๊กถูกหน้าวัสดุที่ต้องการสรุปยอดที่นี่</p>';
+            moneyEl.innerText = totalMoney.toLocaleString();
+            blackMoneyEl.innerText = totalBlackMoney.toLocaleString();
+            
+            if(totalBlackMoney > 0) blackMoneyRow.classList.remove('hidden');
+            else blackMoneyRow.classList.add('hidden');
+        }
+
+        function clearAllSelections() {
+            selected = {};
+            document.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = false);
+            document.querySelectorAll('.item-card').forEach(c => c.classList.remove('ring-2', 'ring-yellow-500'));
+            renderSummary();
+        }
+
+        window.onload = createCards;
+    </script>
+</body>
+</html>
